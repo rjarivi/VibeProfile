@@ -1,0 +1,188 @@
+import React, { useState, useEffect } from 'react';
+import { ExternalLink, Github, Twitter, Mail, Code2 } from 'lucide-react';
+
+const JeetIcon = () => (
+  <img 
+    src="https://pbs.twimg.com/profile_images/1978794188234801154/XAzLy3Fe_400x400.jpg" 
+    alt="Jeet.ing Icon"
+    className="w-full h-full object-cover"
+    onError={(e) => {
+      e.target.style.display = 'none';
+      e.target.nextSibling.style.display = 'block';
+    }}
+  />
+);
+
+const AdobeCanvaIcon = () => (
+  <svg viewBox="0 0 100 100" className="w-full h-full p-2">
+    <defs>
+      <linearGradient id="acGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stopColor="#ffffff" />
+        <stop offset="100%" stopColor="#71717a" />
+      </linearGradient>
+    </defs>
+    <path 
+      d="M50 20 L80 80 H65 L50 50 L35 80 H20 Z" 
+      fill="url(#acGradient)" 
+      className="opacity-90"
+    />
+    <path 
+      d="M50 20 L20 80 C10 60 10 40 50 20" 
+      fill="white" 
+      className="opacity-20"
+    />
+  </svg>
+);
+
+const ProjectCard = ({ title, description, link, CustomIcon }) => {
+  const faviconUrl = `https://www.google.com/s2/favicons?domain=${link}&sz=128`;
+
+  return (
+    <a 
+      href={link.startsWith('http') ? link : `https://${link}`} 
+      target="_blank" 
+      rel="noopener noreferrer"
+      className="group relative block p-6 rounded-2xl bg-zinc-900/40 border border-zinc-800 hover:border-zinc-700 transition-all duration-300 hover:-translate-y-1"
+    >
+      <div className="flex items-start justify-between">
+        {/* Circular Logo Background */}
+        <div className="w-12 h-12 rounded-full bg-zinc-800/80 border border-zinc-700/50 flex items-center justify-center overflow-hidden group-hover:border-zinc-500 transition-colors">
+          <div className="w-full h-full grayscale group-hover:grayscale-0 transition-all duration-300 transform group-hover:scale-110">
+            {CustomIcon ? (
+              <CustomIcon />
+            ) : (
+              <img 
+                src={faviconUrl} 
+                alt={`${title} logo`}
+                className="w-full h-full object-contain p-2.5"
+                onError={(e) => {
+                  e.target.style.display = 'none';
+                  e.target.nextSibling.style.display = 'block';
+                }}
+              />
+            )}
+            <Code2 className="w-6 h-6 text-zinc-500 hidden absolute inset-0 m-auto" />
+          </div>
+        </div>
+        <ExternalLink className="w-5 h-5 text-zinc-500 group-hover:text-zinc-300 transition-colors" />
+      </div>
+      <div className="mt-5">
+        <h3 className="text-lg font-medium text-zinc-100">{title}</h3>
+        <p className="text-sm text-zinc-400 mt-1.5 leading-relaxed">
+          {description}
+        </p>
+      </div>
+      <div className="mt-4 flex items-center text-[11px] font-medium text-zinc-500 group-hover:text-zinc-300 tracking-wider transition-colors">
+        <span>{link.toLowerCase()}</span>
+      </div>
+    </a>
+  );
+};
+
+const App = () => {
+  const [isVisible, setIsVisible] = useState(false);
+
+  useEffect(() => {
+    setIsVisible(true);
+  }, []);
+
+  const projects = [
+    {
+      title: "OTGStats.com",
+      description: "Advanced analytics and real-time performance tracking for digital assets.",
+      link: "OTGStats.com"
+    },
+    {
+      title: "Jeet.ing",
+      description: "A specialized platform built for high-speed interactions and minimalist utility.",
+      link: "Jeet.ing",
+      CustomIcon: JeetIcon
+    },
+    {
+      title: "Adopecanva.com",
+      description: "Bridging the gap between creative design and rapid web development.",
+      link: "Adopecanva.com",
+      CustomIcon: AdobeCanvaIcon
+    }
+  ];
+
+  return (
+    <div className="min-h-screen bg-black text-zinc-100 selection:bg-zinc-100 selection:text-black font-sans">
+      {/* Dynamic Background Blurs */}
+      <div className="fixed inset-0 overflow-hidden pointer-events-none">
+        <div className="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] bg-zinc-900/30 rounded-full blur-[120px]" />
+        <div className="absolute bottom-[-10%] right-[-10%] w-[40%] h-[40%] bg-zinc-900/20 rounded-full blur-[120px]" />
+      </div>
+
+      <main className={`max-w-3xl mx-auto px-6 pt-32 pb-24 transition-opacity duration-1000 ${isVisible ? 'opacity-100' : 'opacity-0'}`}>
+        {/* Header Section */}
+        <section className="space-y-6">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-zinc-900/80 border border-zinc-800 text-[10px] uppercase tracking-widest text-zinc-400 font-bold">
+            <span className="relative flex h-2 w-2">
+              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-zinc-400 opacity-75"></span>
+              <span className="relative inline-flex rounded-full h-2 w-2 bg-zinc-500"></span>
+            </span>
+            Available for Vibecoding
+          </div>
+          
+          <h1 className="text-5xl md:text-7xl font-bold tracking-tight text-white leading-tight">
+            RJ ARIVI
+          </h1>
+          
+          <p className="text-xl md:text-2xl text-zinc-400 max-w-xl leading-relaxed">
+            Addicted to <span className="text-zinc-100 italic">vibecoding</span>. 
+            Building small webapps and experimental sites with a focus on clean UI.
+          </p>
+
+          <div className="flex gap-4 pt-4">
+            <a href="https://x.com/rjarivi" target="_blank" rel="noopener noreferrer" className="p-2.5 rounded-full bg-zinc-900 border border-zinc-800 text-zinc-500 hover:text-white hover:border-zinc-600 transition-all">
+              <Twitter className="w-5 h-5" />
+            </a>
+            <a href="https://github.com/rjarivi" target="_blank" rel="noopener noreferrer" className="p-2.5 rounded-full bg-zinc-900 border border-zinc-800 text-zinc-500 hover:text-white hover:border-zinc-600 transition-all">
+              <Github className="w-5 h-5" />
+            </a>
+            <a href="mailto:vibefolio@proton.me" className="p-2.5 rounded-full bg-zinc-900 border border-zinc-800 text-zinc-500 hover:text-white hover:border-zinc-600 transition-all">
+              <Mail className="w-5 h-5" />
+            </a>
+          </div>
+        </section>
+
+        {/* Selected Works Grid */}
+        <section className="mt-28">
+          <div className="flex items-center justify-between mb-10">
+            <h2 className="text-xs uppercase tracking-[0.3em] font-bold text-zinc-500">Selected Works</h2>
+            <div className="h-[1px] flex-grow ml-8 bg-zinc-900"></div>
+          </div>
+          
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+            {projects.map((project, index) => (
+              <ProjectCard key={index} {...project} />
+            ))}
+            
+            {/* Collaborative CTA */}
+            <div className="p-6 rounded-2xl bg-zinc-900/10 border border-dashed border-zinc-800 flex flex-col justify-center items-center text-center space-y-4 group hover:bg-zinc-900/20 hover:border-zinc-700 transition-all cursor-pointer">
+              <div className="p-3.5 rounded-full bg-zinc-900 border border-zinc-800 group-hover:scale-110 group-hover:border-zinc-600 transition-all">
+                <Code2 className="w-5 h-5 text-zinc-500 group-hover:text-zinc-300" />
+              </div>
+              <div className="space-y-1">
+                <p className="text-sm font-medium text-zinc-400">Collaborate?</p>
+                <a href="mailto:vibefolio@proton.me" className="text-xs text-zinc-600 group-hover:text-zinc-300 transition-colors">vibefolio@proton.me</a>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Simple Footer */}
+        <footer className="mt-36 pt-10 border-t border-zinc-900/50 flex flex-col md:flex-row justify-between items-center gap-6 text-zinc-600 text-[10px] uppercase tracking-widest font-medium">
+          <p>© {new Date().getFullYear()} RJ ARIVI</p>
+          <div className="flex gap-8">
+            <span className="opacity-50">Built with precision</span>
+            <span className="text-zinc-400">Stay vibey</span>
+          </div>
+        </footer>
+      </main>
+    </div>
+  );
+};
+
+export default App;
